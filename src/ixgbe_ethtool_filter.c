@@ -714,6 +714,54 @@ int ixgbe_set_rss_hash_opt(struct ixgbe_adapter *adapter,
 	return 0;
 }
 
+#ifdef HAVE_ETHTOOL_RXFH_FIELDS
+/**
+ * ixgbe_get_rxfh_fields - get header fields used for flow hashing
+ * @netdev: network interface device structure
+ * @fields: ethtool rxfh fields to populate
+ *
+ * Newer kernels route ETHTOOL_GRXFH through this op instead of get_rxnfc.
+ */
+int
+ixgbe_get_rxfh_fields(struct net_device *netdev,
+		      struct ethtool_rxfh_fields *fields)
+{
+	struct ixgbe_adapter *adapter = netdev_priv(netdev);
+	struct ethtool_rxnfc nfc = { .flow_type = fields->flow_type };
+	int err;
+
+	err = ixgbe_get_rss_hash_opts(adapter, &nfc);
+	if (err)
+		return err;
+
+	fields->data = nfc.data;
+
+	return 0;
+}
+
+/**
+ * ixgbe_set_rxfh_fields - set header fields used for flow hashing
+ * @netdev: network interface device structure
+ * @fields: ethtool rxfh fields to configure
+ * @extack: netlink extended ACK, unused
+ *
+ * Newer kernels route ETHTOOL_SRXFH through this op instead of set_rxnfc.
+ */
+int
+ixgbe_set_rxfh_fields(struct net_device *netdev,
+		      const struct ethtool_rxfh_fields *fields,
+		      struct netlink_ext_ack __always_unused *extack)
+{
+	struct ixgbe_adapter *adapter = netdev_priv(netdev);
+	struct ethtool_rxnfc nfc = {
+		.flow_type = fields->flow_type,
+		.data = fields->data,
+	};
+
+	return ixgbe_set_rss_hash_opt(adapter, &nfc);
+}
+#endif /* HAVE_ETHTOOL_RXFH_FIELDS */
+
 void ixgbe_fdir_filter_restore(struct ixgbe_adapter *adapter)
 {
 	struct ixgbe_hw *hw = &adapter->hw;

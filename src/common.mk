@@ -41,8 +41,10 @@ cmd_depmod = /sbin/depmod $(if ${SYSTEM_MAP_FILE},-e -F ${SYSTEM_MAP_FILE}) \
 
 DRIVER_UPPERCASE := $(shell echo ${DRIVER} | tr "[:lower:]" "[:upper:]")
 
+# KERNELRELEASE is the target kernel under kbuild (DKMS autoinstall for a
+# kernel that is not booted yet), uname -r is only the running one.
 ifeq (,${BUILD_KERNEL})
-BUILD_KERNEL=$(shell uname -r)
+BUILD_KERNEL := $(or ${KERNELRELEASE},$(shell uname -r))
 endif
 
 # Kernel Search Path
@@ -453,6 +455,7 @@ kernelbuild = ${Q}$(call warn_signed_modules) \
               ${MAKE} $(if ${GCC_I_SYS},CC="${GCC_I_SYS}") \
                       ${CCFLAGS_VAR}="${EXTRA_CFLAGS}" \
                       -C "${KSRC}" \
+                      BUILD_KERNEL="${BUILD_KERNEL}" \
                       CONFIG_${DRIVER_UPPERCASE}=m \
                       $(if ${DISABLE_MODULE_SIGNING},CONFIG_MODULE_SIG=n) \
                       $(if ${DISABLE_MODULE_SIGNING},CONFIG_MODULE_SIG_ALL=) \

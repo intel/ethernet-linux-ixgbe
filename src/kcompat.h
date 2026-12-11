@@ -925,7 +925,24 @@ enum _kc_ethtool_supported_ring_param {
  *  $uname -r
  *  3.16.0-23-generic
  * ABI is 23
+ *
+ * Ubuntu mainline PPA kernels set UTS_UBUNTU_RELEASE_ABI to a zero padded
+ * <major><minor><patch> string (061857), which cpp parses as octal; reading it
+ * as hex is the only way to get the digits back. Real ABIs are decimal with at
+ * most 4 digits, so a value above 0xFFFF is padding: force it to 1 to keep the
+ * kernel classified as Ubuntu.
  */
+#ifdef UTS_UBUNTU_RELEASE_ABI
+#define _KC_UBUNTU_ABI_HEX2(abi) (0x##abi)
+#define _KC_UBUNTU_ABI_HEX(abi) _KC_UBUNTU_ABI_HEX2(abi)
+#if _KC_UBUNTU_ABI_HEX(UTS_UBUNTU_RELEASE_ABI) > 0xFFFF
+#undef UTS_UBUNTU_RELEASE_ABI
+#define UTS_UBUNTU_RELEASE_ABI 1
+#endif
+#undef _KC_UBUNTU_ABI_HEX
+#undef _KC_UBUNTU_ABI_HEX2
+#endif /* UTS_UBUNTU_RELEASE_ABI */
+
 #ifndef UTS_UBUNTU_RELEASE_ABI
 #define UTS_UBUNTU_RELEASE_ABI 0
 #define UBUNTU_VERSION_CODE 0
@@ -5375,21 +5392,9 @@ static inline __u32 skb_get_hash_raw(const struct sk_buff *skb)
 #endif /* 3.14.0 */
 
 /*****************************************************************************/
-#if ( LINUX_VERSION_CODE < KERNEL_VERSION(3,15,0) )
-#if ( LINUX_VERSION_CODE < KERNEL_VERSION(2,6,35) )
-#define HAVE_SKBUFF_RXHASH
-#endif /* >= 2.6.35 */
-#if (!(RHEL_RELEASE_CODE && RHEL_RELEASE_CODE > RHEL_RELEASE_VERSION(7,1)) && \
-     !(UBUNTU_VERSION_CODE && UBUNTU_VERSION_CODE >= UBUNTU_VERSION(3,13,0,30)))
-#define u64_stats_fetch_begin_irq u64_stats_fetch_begin_bh
-#define u64_stats_fetch_retry_irq u64_stats_fetch_retry_bh
-#endif
-
-#else /* >= 3.15.0 */
 #define HAVE_NET_GET_RANDOM_ONCE
 #define HAVE_PTP_1588_CLOCK_PINS
 #define HAVE_NETDEV_PORT
-#endif /* 3.15.0 */
 
 /*****************************************************************************/
 #if ( LINUX_VERSION_CODE < KERNEL_VERSION(3,16,0) )
@@ -5523,24 +5528,9 @@ static inline struct timespec timespec64_to_timespec(const struct timespec64 ts6
 #define timespec64_to_ns timespec_to_ns
 #define ns_to_timespec64 ns_to_timespec
 #define ktime_to_timespec64 ktime_to_timespec
-#define ktime_get_ts64 ktime_get_ts
-#define ktime_get_real_ts64 ktime_get_real_ts
 #define timespec64_add_ns timespec_add_ns
 #endif /* timespec64 */
 #endif /* !(RHEL6.8<RHEL7.0) && !RHEL7.2+ */
-
-#if (RHEL_RELEASE_CODE >= RHEL_RELEASE_VERSION(6,8) && \
-     RHEL_RELEASE_CODE < RHEL_RELEASE_VERSION(7,0))
-static inline void ktime_get_real_ts64(struct timespec64 *ts)
-{
-	*ts = ktime_to_timespec64(ktime_get_real());
-}
-
-static inline void ktime_get_ts64(struct timespec64 *ts)
-{
-	*ts = ktime_to_timespec64(ktime_get());
-}
-#endif
 
 #if !(RHEL_RELEASE_CODE && RHEL_RELEASE_CODE >= RHEL_RELEASE_VERSION(7,4))
 #define hlist_add_behind(_a, _b) hlist_add_after(_b, _a)

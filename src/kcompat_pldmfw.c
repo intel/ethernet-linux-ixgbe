@@ -325,10 +325,11 @@ struct pldmfw_priv {
 static int
 pldm_check_fw_space(struct pldmfw_priv *data, size_t offset, size_t length)
 {
-	size_t expected_size = offset + length;
 	struct device *dev = data->context->dev;
+	size_t expected_size;
 
-	if (data->fw->size < expected_size) {
+	if (check_add_overflow(offset, length, &expected_size) ||
+	    data->fw->size < expected_size) {
 		dev_dbg(dev, "Firmware file size smaller than expected. Got %zu bytes, needed %zu bytes\n",
 			data->fw->size, expected_size);
 		return -EFAULT;
