@@ -1,3 +1,4 @@
+'\" t
 .\" Man page generated from reStructuredText.
 .
 .
@@ -27,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "IXGBE" "7" "September 28, 2026" "" "Linux ixgbe README"
+.TH "IXGBE" "7" "November 24, 2026" "" "Linux ixgbe README"
 .SH NAME
 ixgbe \- ixgbe Linux* Base Driver for Intel(R) Ethernet Network Connections
 .SS Contents
@@ -119,7 +120,7 @@ Wake on LAN
 .sp
 See the \(dqIntel(R) Ethernet Adapters and Devices User Guide\(dq for additional
 information on features. It is available on the Intel website at
-\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831\fP\&.
+\X'tty: link https://cdrdv2.intel.com/v1/dl/getContent/705831'\fI\%https://cdrdv2.intel.com/v1/dl/getContent/705831\fP\X'tty: link'\&.
 .SH IDENTIFYING YOUR ADAPTER
 .sp
 The driver is compatible with devices based on the following:
@@ -144,7 +145,7 @@ Intel(R) Ethernet Controller E610
 .sp
 For information on how to identify your adapter, and for the latest Intel
 network drivers, refer to the Intel Support website at
-\fI\%https://www.intel.com/support\fP\&.
+\X'tty: link https://www.intel.com/support'\fI\%https://www.intel.com/support\fP\X'tty: link'\&.
 .SS SFP+ Devices with Pluggable Optics
 .SS 82599\-Based Adapters
 .sp
@@ -164,9 +165,8 @@ speed settings.
 .UNINDENT
 .UNINDENT
 .TS
-center;
-|l|l|l|.
-_
+box center;
+l|l|l.
 T{
 Supplier
 T}	T{
@@ -234,15 +234,13 @@ DUAL RATE 1G/10G SFP+ LR (bailed)
 T}	T{
 AFCT\-701SDDZ\-IN1
 T}
-_
 .TE
 .sp
 The following is a list of third\-party SFP+ modules that have received some
 testing. Not all modules are applicable to all devices.
 .TS
-center;
-|l|l|l|.
-_
+box center;
+l|l|l.
 T{
 Supplier
 T}	T{
@@ -330,7 +328,6 @@ T}	T{
 T}	T{
 453153\-001
 T}
-_
 .TE
 .sp
 82599\-based adapters support all passive and active limiting direct attach
@@ -341,11 +338,9 @@ Use the following to turn the laser off and on:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set [down|up] dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS 82599\-Based QSFP+ Adapters
@@ -373,9 +368,8 @@ optics and direct attach cables listed below.
 .UNINDENT
 .UNINDENT
 .TS
-center;
-|l|l|l|.
-_
+box center;
+l|l|l.
 T{
 Supplier
 T}	T{
@@ -391,7 +385,6 @@ DUAL RATE 1G/10G QSFP+ SRL (bailed)
 T}	T{
 E10GQSFPSR
 T}
-_
 .TE
 .sp
 82599\-based QSFP+ adapters support all passive and active limiting QSFP+
@@ -421,9 +414,8 @@ types are not supported. Please see your system documentation for details.
 The following is a list of SFP+ modules and direct attach cables that have
 received some testing. Not all modules are applicable to all devices.
 .TS
-center;
-|l|l|l|.
-_
+box center;
+l|l|l.
 T{
 Supplier
 T}	T{
@@ -455,7 +447,6 @@ SFP+ LR bailed, 10g single rate
 T}	T{
 FTLX1471D3BCL
 T}
-_
 .TE
 .sp
 82598\-based adapters support all passive direct attach cables that comply with
@@ -507,11 +498,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 tar zxf ixgbe\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 3. 3
@@ -520,11 +509,9 @@ for the driver tar:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cd ixgbe\-<x.x.x>/src/
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 4. 3
@@ -532,11 +519,9 @@ Compile the driver module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make install
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -544,11 +529,9 @@ The binary will be installed as:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /lib/modules/<KERNEL VER>/updates/drivers/net/ethernet/intel/ixgbe/ixgbe.ko
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -561,12 +544,10 @@ To check the version of the driver and then load it:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modinfo ixgbe
 modprobe ixgbe [parameter=port1_value,port2_value]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -575,11 +556,9 @@ kernel before loading the new module:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rmmod ixgbe; modprobe ixgbe
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 6. 3
@@ -589,11 +568,9 @@ modprobe:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip address add <IP_address>/<netmask bits> dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 7. 3
@@ -603,11 +580,9 @@ that is being tested:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ping <IP_address>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -624,11 +599,9 @@ For Red Hat distributions:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dracut \-\-force
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -636,11 +609,9 @@ For Ubuntu:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 update\-initramfs \-u
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -660,11 +631,9 @@ driver tar file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpmbuild \-tb ixgbe\-<x.x.x>.tar.gz
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -683,11 +652,9 @@ following commands, where \fB<RPM>\fP is the location of the RPM file:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 rpm \-Uvh <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -695,11 +662,9 @@ or:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dnf/yum localinstall <RPM>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -738,11 +703,9 @@ line with the following syntax:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe ixgbe [<option>=<VAL1>,<VAL2>,...]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -752,11 +715,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe ixgbe InterruptThrottleRate=16000,16000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1014,11 +975,9 @@ For example, you can create 4 VFs as follows:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 4 > /sys/class/net/<ethX>/device/sriov_numvfs
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1026,11 +985,9 @@ To disable VFs, write 0 to the same file:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 0 > /sys/class/net/<ethX>/device/sriov_numvfs
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1042,11 +999,9 @@ port:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe ixgbe max_vfs=4
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1054,11 +1009,9 @@ The following will spawn 2 VFs on the first port and 4 VFs on the second port:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 modprobe ixgbe max_vfs=2,4
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1081,13 +1034,11 @@ VLAN filter before the new VLAN filter is added. For example:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set eth0 vf 0 vlan 100    // set vlan 100 for VF 0
 ip link set eth0 vf 0 vlan 0      // Delete vlan 100
 ip link set eth0 vf 0 vlan 200    // set a new vlan 200 for VF 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1195,12 +1146,10 @@ Example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-show\-eee <ethX>
 ethtool \-\-set\-eee <ethX> [eee on|off]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS DMAC
@@ -1243,7 +1192,7 @@ disables its Tx/Rx queues until a VF driver reset occurs.
 The driver utilizes the ethtool interface for driver configuration and
 diagnostics, as well as displaying statistical information. The latest ethtool
 version is required for this functionality. Download it at
-\fI\%https://kernel.org/pub/software/network/ethtool/\fP\&.
+\X'tty: link https://kernel.org/pub/software/network/ethtool/'\fI\%https://kernel.org/pub/software/network/ethtool/\fP\X'tty: link'\&.
 .SS Configuring the Driver on Different Distributions
 .sp
 Configuring a network driver to load properly when the system is started is
@@ -1261,13 +1210,11 @@ following to \fBmodules.conf\fP or \fB/etc/modprobe.conf\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 alias eth0 ixgbe
 alias eth1 ixgbe
 options ixgbe IntMode=2,1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Viewing Link Messages
@@ -1278,11 +1225,9 @@ your console, set dmesg to eight by entering the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 dmesg \-n 8
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1302,12 +1247,10 @@ where \fB<ethX>\fP is the interface number:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set mtu 9000 dev <ethX>
 ip link set up dev <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1366,11 +1309,9 @@ To see the speed configurations your device supports, run the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1380,11 +1321,9 @@ the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> advertise N
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1411,11 +1350,9 @@ For example, to turn on all modes:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> advertise 0x1800000001028
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1430,12 +1367,10 @@ always brought up with NBASE\-T support. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 iface <ethX> inet dhcp
   pre\-up ethtool \-s <ethX> advertise 0x1800000001028 || true
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -1486,11 +1421,9 @@ To enable or disable Rx or Tx Flow Control:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-A <ethX> rx <on|off> tx <on|off>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1507,11 +1440,9 @@ To enable or disable auto\-negotiation:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-s <ethX> autoneg <on|off>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1596,11 +1527,9 @@ or disable the Intel Ethernet Flow Director and these filters:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-K <ethX> ntuple <off|on>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1617,11 +1546,9 @@ To display all of the active filters:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-u <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1629,13 +1556,11 @@ To add a new filter:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type <type> src\-ip <ip> [m <ip_mask>] dst\-ip <ip>
 [m <ip_mask>] src\-port <port> [m <port_mask>] dst\-port <port> [m <port_mask>]
 action <queue>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1683,11 +1608,9 @@ To delete a filter:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> delete <N>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1702,12 +1625,10 @@ from subnet masking. For instance, in the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U eth11 flow\-type ip4 src\-ip 172.4.1.2 m 255.0.0.0 dst\-ip \e
 172.21.1.1 m 255.128.0.0 action 31
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1723,12 +1644,10 @@ To add a filter that directs packet to queue 2:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 src\-port 2000 dst\-port 2001 action 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1736,12 +1655,10 @@ To set a filter using only the source and destination IP address:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 action 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1750,12 +1667,10 @@ port 80, and then send it to queue 7:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type tcp4 src\-ip 192.168.0.1 dst\-ip 192.168.0.5
 src\-port 5300 dst\-port 80 action 7
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1763,12 +1678,10 @@ To add a TCPv4 filter with a partial mask for a source IP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.0.0 m 0.255.255.255 dst\-ip
 192.168.5.12 src\-port 12600 dst\-port 31 action 12
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1780,12 +1693,10 @@ input set. For example, issuing the following two commands is acceptable:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.1 src\-port 5300 action 7
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.5 src\-port 55 action 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1794,12 +1705,10 @@ specifies \fBsrc\-ip\fP and the second specifies \fBdst\-ip\fP:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U enp130s0 flow\-type ip4 src\-ip 192.168.0.1 src\-port 5300 action 7
 ethtool \-U enp130s0 flow\-type ip4 dst\-ip 192.168.0.5 src\-port 55 action 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1821,12 +1730,10 @@ that 0 is the PF, so the VF identifier is offset by 1. For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 src\-port 2000 dst\-port 2001 action 0x800000002 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1840,12 +1747,10 @@ equivalent to the above example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-U <ethX> flow\-type tcp4 src\-ip 192.168.10.1 dst\-ip \e
 192.168.10.2 src\-port 2000 dst\-port 2001 vf 7 queue 2 [loc 1]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1859,15 +1764,13 @@ command in the following way:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 +\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+
 | 31    28    24    20    16 | 15    12    8    4    0  |
 +\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+
 | offset into packet payload | 2 bytes of flexible data |
 +\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-\-+
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1875,11 +1778,9 @@ For example:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 \&... user\-def 0x4FFFF ...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1889,11 +1790,9 @@ beginning of the packet. Thus:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 flow\-type tcp4 ... user\-def 0x8BEAF ...
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -1972,11 +1871,9 @@ To include UDP port numbers in RSS hashing:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-N <ethX> rx\-flow\-hash udp4 sdfn
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -1984,11 +1881,9 @@ To exclude UDP port numbers from RSS hashing:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-N <ethX> rx\-flow\-hash udp4 sd
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -1996,11 +1891,9 @@ To display UDP hashing current configuration:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-n <ethX> rx\-flow\-hash udp4
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2010,15 +1903,13 @@ enabled:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 UDP over IPV4 flows use these fields for computing Hash flow key:
   IP SA
   IP DA
   L4 bytes 0 & 1 [TCP/UDP src port]
   L4 bytes 2 & 3 [TCP/UDP dst port]
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2026,13 +1917,11 @@ The results if UDP hashing is disabled are shown below:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 UDP over IPV4 flows use these fields for computing Hash flow key:
   IP SA
   IP DA
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2088,7 +1977,7 @@ In software\-based DCBX mode, you can configure DCB parameters using
 software LLDP/DCBX agents that interface with the Linux kernel\(aqs DCB
 Netlink API. We recommend using OpenLLDP as the DCBX agent when running
 in software mode. For more information, see the OpenLLDP man pages and
-\fI\%https://github.com/intel/openlldp\fP\&.
+\X'tty: link https://github.com/intel/openlldp'\fI\%https://github.com/intel/openlldp\fP\X'tty: link'\&.
 .UNINDENT
 .UNINDENT
 .SS Configuring VLAN Tagging on SR\-IOV Enabled Adapter Ports
@@ -2101,11 +1990,9 @@ VLAN\(dq mode).
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set dev <ethX> vf <id> vlan <vlan id>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2113,11 +2000,9 @@ For example, the following will configure PF eth0 and the first VF on VLAN 10:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set dev eth0 vf 0 vlan 10
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Controlling the VF link state
@@ -2129,11 +2014,9 @@ To control the VF link state, use the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> vf <number> state auto|disable
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2163,11 +2046,9 @@ For example, to set a Tx rate limit of 1000Mbps for VF 0:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set eth0 vf 0 rate 1000
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2192,11 +2073,9 @@ VF by default. To change this behavior, use the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-\-set\-priv\-flags <ethX> mdd\-disable\-vf on|off
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2221,11 +2100,9 @@ interface number and \fBn\fP is number of spoofed packets:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ixgbe <ethX>: ixgbe_spoof_check: n spoofed packets detected
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2236,11 +2113,9 @@ This feature can be disabled for a specific VF:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ip link set <ethX> vf <vf id> spoofchk {off|on}
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2258,17 +2133,15 @@ supports WoL, run the following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
 WoL is configured through the ethtool utility. If your Linux distribution does
 not include ethtool, download and install it from the following website:
-\fI\%https://kernel.org/pub/software/network/ethtool/\fP\&.
+\X'tty: link https://kernel.org/pub/software/network/ethtool/'\fI\%https://kernel.org/pub/software/network/ethtool/\fP\X'tty: link'\&.
 .sp
 For instructions on enabling WoL with ethtool, refer to the website listed
 above.
@@ -2306,11 +2179,9 @@ Activate Firmware Logs:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /sys/kernel/debug/ixgbe/0000:18:00.0/fwlog/enable
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2318,11 +2189,9 @@ Save data to a file:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/kernel/debug/ixgbe/0000:18:00.0/fwlog/data > fwlog.bin
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2331,11 +2200,9 @@ this:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo <fwlog_event> <fwlog_level> > /sys/kernel/debug/ixgbe/0000:18:00.0/fwlog/modules
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .INDENT 0.0
@@ -2403,11 +2270,9 @@ Example usage to configure the modules:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo LINK VERBOSE > /sys/kernel/debug/ixgbe/0000:18:00.0/fwlog/modules
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2415,11 +2280,9 @@ The Firmware Logs resolution can be adjusted using following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 50 > /sys/kernel/debug/ixgbe/0000:18:00.0/fwlog/resolution
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2430,11 +2293,9 @@ The Firmware Logs buffers can be configured by following command:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 128 > /sys/kernel/debug/ixgbe/0000:18:00.0/fwlog/nr_buffs
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2479,11 +2340,9 @@ To dump all clusters:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo > /sys/kernel/debug/ixgbe/<pci_addr>/fw/dump_cluster_id
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP \(bu 2
@@ -2491,11 +2350,9 @@ To dump a single cluster:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo <cluster ID> > /sys/kernel/debug/ixgbe/<pci_addr>/fw/dump_cluster_id
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2516,11 +2373,9 @@ For example, to dump the CSR space, use the following:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /sys/kernel/debug/ixgbe/<pci_addr>/fw/dump_cluster_id
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .IP 2. 3
@@ -2532,11 +2387,9 @@ For the file dumped using one of the previous commands:
 .INDENT 3.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 cat /sys/kernel/debug/ixgbe/<pci_addr>/fw/debug_dump > ~/single_cluster_dump.bin
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2550,11 +2403,9 @@ the device:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-T <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS PTP packet timestamping
@@ -2576,11 +2427,9 @@ To view the current state of all offloads:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-k <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Interrupt Rate Limiting
@@ -2592,11 +2441,9 @@ interrupts:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> rx\-usecs N
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2628,11 +2475,9 @@ per second per queue:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> rx\-usecs 125
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2644,11 +2489,9 @@ Disable ITR by setting \fBrx\-usecs\fP to 0 using ethtool:
 .INDENT 2.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-C <ethX> rx\-usecs 0
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2674,11 +2517,9 @@ we recommend that you use NVMUpdate.
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 devlink dev flash pci/0000:63:00.0 file filename.bin
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2735,11 +2576,9 @@ the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 echo 1 > /proc/sys/net/ipv4/conf/all/arp_filter
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2754,11 +2593,9 @@ can be made permanent by adding the following line to the file
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 net.ipv4.conf.all.arp_filter = 1
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .UNINDENT
@@ -2775,11 +2612,9 @@ increasing the kernel\(aqs default buffer sizes by changing the values in:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 /proc/sys/net/core/rmem_default and rmem_max
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Cisco Catalyst 4948\-10GE port resets may cause switch to shut down ports
@@ -2807,11 +2642,9 @@ default. Use the following to query the GSO state:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 ethtool \-k <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2832,12 +2665,10 @@ writes one of the following messages in the system log:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 PCI\-Express bandwidth available for this card is not sufficient for optimal
 performance. For optimal performance a x8 PCI\-Express slot is required.
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2845,13 +2676,11 @@ or:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 PCI\-Express bandwidth available for this device may be insufficient for
 optimal performance. Please move the device to a different PCI\-e link with
 more lanes and/or higher transfer rate.\(dq
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2869,11 +2698,9 @@ the boot script may fail with the following message:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 <ethX>: failed. No link present. Check cable?
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2886,11 +2713,9 @@ distributions that use the dracut script:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 Warning: No carrier detected on interface <ethX>
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .sp
@@ -2927,11 +2752,9 @@ on older kernels at build time with the following:
 .INDENT 0.0
 .INDENT 3.5
 .sp
-.nf
-.ft C
+.EX
 make CFLAGS_EXTRA=\-DIXGBE_DISABLE_8021P_SUPPORT
-.ft P
-.fi
+.EE
 .UNINDENT
 .UNINDENT
 .SS Loss of Existing Configuration During Feature Updates
@@ -2945,14 +2768,14 @@ unexpected issues or the need for reconfiguration.
 .SH SUPPORT
 .sp
 For general information, go to the Intel support website at
-\fI\%https://www.intel.com/support/\fP
+\X'tty: link https://www.intel.com/support/'\fI\%https://www.intel.com/support/\fP\X'tty: link'
 .sp
 or the Intel Ethernet Linux project hosted by GitHub at
-\fI\%https://github.com/intel/ethernet\-linux\-ixgbe\fP
+\X'tty: link https://github.com/intel/ethernet-linux-ixgbe'\fI\%https://github.com/intel/ethernet\-linux\-ixgbe\fP\X'tty: link'
 .sp
 If an issue is identified with the released source code on a supported kernel
 with a supported adapter, contact Intel Customer Support at
-\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP
+\X'tty: link https://www.intel.com/content/www/us/en/support/products/36773/ethernet-products.html'\fI\%https://www.intel.com/content/www/us/en/support/products/36773/ethernet\-products.html\fP\X'tty: link'
 .SH LICENSE
 .sp
 This program is free software; you can redistribute it and/or modify it under

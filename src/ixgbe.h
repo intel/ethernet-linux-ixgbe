@@ -1187,6 +1187,7 @@ struct ixgbe_adapter {
 	unsigned int num_vfs;
 	unsigned int max_vfs;
 	struct vf_data_storage *vfinfo;
+	spinlock_t vfs_lock;    /* serialize access to num_vfs/vfinfo vs IRQ */
 	int vf_rate_link_speed;
 	struct vf_macvlans vf_mvs;
 	struct vf_macvlans *mv_list;
@@ -1416,6 +1417,13 @@ int ixgbe_del_ethtool_filter_entry(struct ixgbe_adapter *adapter,
 				   struct ethtool_rxnfc *cmd);
 int ixgbe_set_rss_hash_opt(struct ixgbe_adapter *adapter,
 			   struct ethtool_rxnfc *nfc);
+#ifdef HAVE_ETHTOOL_RXFH_FIELDS
+int ixgbe_get_rxfh_fields(struct net_device *netdev,
+			  struct ethtool_rxfh_fields *fields);
+int ixgbe_set_rxfh_fields(struct net_device *netdev,
+			  const struct ethtool_rxfh_fields *fields,
+			  struct netlink_ext_ack __always_unused *extack);
+#endif /* HAVE_ETHTOOL_RXFH_FIELDS */
 void ixgbe_fdir_filter_exit(struct ixgbe_adapter *adapter);
 void ixgbe_fdir_filter_restore(struct ixgbe_adapter *adapter);
 void ixgbe_set_rx_mode(struct net_device *netdev);
@@ -1490,6 +1498,7 @@ int ixgbe_pf_fwlog_update_modules(struct ixgbe_adapter *adapter, u8 log_level,
 				  unsigned long events);
 bool ixgbe_wol_supported(struct ixgbe_adapter *adapter, u16 device_id,
 			 u16 subdevice_id);
+void ixgbe_wol_hw_apply(struct ixgbe_hw *hw, u32 wuc, u32 wufc);
 void ixgbe_full_sync_mac_table(struct ixgbe_adapter *adapter);
 int ixgbe_add_mac_filter(struct ixgbe_adapter *adapter,
 				const u8 *addr, u16 queue);

@@ -992,7 +992,7 @@ static void ixgbe_ptp_start_clock_e610(struct ixgbe_adapter *adapter)
 
 	spin_lock_irqsave(&adapter->tmreg_lock, flags);
 	timecounter_init(&adapter->hw_tc, &adapter->hw_cc,
-			 ktime_get_real_ns());
+			 ktime_get_clocktai_ns());
 	spin_unlock_irqrestore(&adapter->tmreg_lock, flags);
 }
 
@@ -1003,7 +1003,7 @@ static void ixgbe_ptp_start_clock_e610(struct ixgbe_adapter *adapter)
  * When the MAC resets, all the hardware bits for timesync are reset. This
  * function is used to re-enable the device for PTP based on current settings.
  * We do lose the current clock time, so just reset the cyclecounter to the
- * system real clock time.
+ * system CLOCK_TAI time.
  *
  * This function will maintain hwtstamp_config settings, and resets the SDP
  * output if it was enabled.

@@ -212,6 +212,7 @@ function gen-ethtool() {
 	gen HAVE_ETHTOOL_KERNEL_TS_INFO if struct kernel_ethtool_ts_info in "$eth"
 	gen HAVE_ETHTOOL_LINK_EXT_STATS if struct ethtool_ops matches '\\*get_link_ext_stats' in "$eth"
 	gen HAVE_ETHTOOL_PUTS if fun ethtool_puts in "$eth"
+	gen HAVE_ETHTOOL_RXFH_FIELDS if struct ethtool_ops matches '\\*get_rxfh_fields' in "$eth"
 	gen HAVE_ETHTOOL_RXFH_PARAM if struct ethtool_rxfh_param in "$eth"
 	gen HAVE_ETHTOOL_SUPPORTED_RING_PARAMS if struct ethtool_ops matches 'supported_ring_params' in "$eth"
 	gen NEED_ETHTOOL_RING_USE_TCP_DATA_SPLIT if enum ethtool_supported_ring_param matches ETHTOOL_RING_USE_TCP_DATA_SPLIT in "$eth"
@@ -407,6 +408,7 @@ function gen-pci() {
 	gen NEED_PCIE_PTM_ENABLED if fun pcie_ptm_enabled absent in "$pcih"
 	gen NEED_PCI_DISABLE_PTM if fun pci_disable_ptm absent in "$pcih"
 	gen NEED_PCI_ENABLE_PTM if fun pci_enable_ptm absent in "$pcih"
+	gen NEED_PCI_ENABLE_PTM_ONE_ARG if fun pci_enable_ptm absent or lacks 'struct pci_dev \\*dev\\);' in "$pcih"
 }
 
 function gen-pldm() {
@@ -435,7 +437,11 @@ function gen-ptp() {
 	gen NEED_DIFF_BY_SCALED_PPM if fun diff_by_scaled_ppm absent in "$clockh"
 	gen NEED_PTP_SYSTEM_TIMESTAMP if fun ptp_read_system_prets absent in "$clockh"
 	gen HAVE_PTP_SYS_COUNTERVAL_CSID if struct system_counterval_t matches clocksource_ids in "$timekeepingh"
+	gen NEED_KTIME_GET_CLOCKTAI_NS if fun ktime_get_clocktai_ns absent in "$timekeepingh"
+	gen NEED_KTIME_GET_CLOCKTAI_TS64 if fun ktime_get_clocktai_ts64 absent in "$timekeepingh"
+	gen NEED_KTIME_GET_REAL_TS64 if fun ktime_get_real_ts64 absent in "$timekeepingh"
 	gen NEED_KTIME_GET_SNAPSHOT_ID if fun ktime_get_snapshot_id absent in "$timekeepingh"
+	gen NEED_KTIME_GET_TS64 if fun ktime_get_ts64 absent in "$timekeepingh"
 	gen HAVE_PTP_TX_ONESTEP_P2P if enum hwtstamp_tx_types matches HWTSTAMP_TX_ONESTEP_P2P in include/uapi/linux/net_tstamp.h
 	gen HAVE_PTP_SYS_OFFSET_EXTENDED_IOCTL if macro PTP_SYS_OFFSET_EXTENDED in "$uapih"
 
@@ -594,7 +600,7 @@ function gen-other() {
 	gen HAVE_U64_STATS_FETCH_RETRY_IRQ if fun u64_stats_fetch_retry_irq in "$ush"
 	gen NEED_U64_STATS_READ if fun u64_stats_read absent in "$ush"
 	gen NEED_U64_STATS_SET if fun u64_stats_set absent in "$ush"
-	gen HAVE_XARRAY_API if macro DEFINE_XARRAY in include/linux/xarray.h
+	gen HAVE_XARRAY_API if macro xa_for_each_range in include/linux/xarray.h
 	gen HAVE_TC_FLOWER_ENC if enum flow_dissector_key_id matches FLOW_DISSECTOR_KEY_ENC_CONTROL in include/net/flow_dissector.h
 	gen HAVE_TC_FLOWER_VLAN_IN_TAGS if enum flow_dissector_key_id matches FLOW_DISSECTOR_KEY_VLANID in include/net/flow_dissector.h
 	gen HAVE_NET_RPS_H if macro RPS_NO_FILTER in include/net/rps.h

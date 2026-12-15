@@ -2904,6 +2904,23 @@ static inline int pci_enable_ptm(struct pci_dev *dev, u8 *granularity)
 #endif /* CONFIG_PCIE_PTM */
 #endif /* NEED_PCI_ENABLE_PTM */
 
+/* NEED_PCI_ENABLE_PTM_ONE_ARG
+ *
+ * pci_enable_ptm() granularity argument was removed by upstream
+ * commit aa8671af0c38 ("PCI/PTM: Drop pci_enable_ptm() granularity
+ * parameter"). Provide the one-argument API on top of the older
+ * two-argument form (whether from this kernel or the
+ * NEED_PCI_ENABLE_PTM shim above) for kernels that haven't been
+ * updated yet.
+ */
+#ifdef NEED_PCI_ENABLE_PTM_ONE_ARG
+static inline int _kc_pci_enable_ptm(struct pci_dev *dev)
+{
+	return pci_enable_ptm(dev, NULL);
+}
+#define pci_enable_ptm(dev) _kc_pci_enable_ptm(dev)
+#endif /* NEED_PCI_ENABLE_PTM_ONE_ARG */
+
 #ifdef NEED_PCI_DISABLE_PTM
 /* NEED_PCI_DISABLE_PTM
  *
@@ -3174,6 +3191,47 @@ kmem_cache_alloc_lru(struct kmem_cache *s, struct list_lru *lru, gfp_t gfpflags)
 	return kmem_cache_alloc(s, gfpflags);
 }
 #endif /* NEED_KMEM_CACHE_ALLOC_LRU */
+
+#ifdef NEED_KTIME_GET_TS64
+static inline void ktime_get_ts64(struct timespec64 *ts)
+{
+	*ts = ktime_to_timespec64(ktime_get());
+}
+#endif /* NEED_KTIME_GET_TS64 */
+
+#ifdef NEED_KTIME_GET_REAL_TS64
+static inline void ktime_get_real_ts64(struct timespec64 *ts)
+{
+	*ts = ktime_to_timespec64(ktime_get_real());
+}
+#endif /* KTIME_GET_REAL_TS64 */
+
+#ifdef NEED_KTIME_GET_CLOCKTAI_TS64
+static inline void ktime_get_clocktai_ts64(struct timespec64 *ts)
+{
+	*ts = ktime_to_timespec64(ktime_get_clocktai());
+}
+#endif /* KTIME_GET_CLOCKTAI_TS64 */
+
+/* NEED_KTIME_GET_CLOCKTAI_NS
+ *
+ * ktime_get_clocktai_ns() was renamed from ktime_get_tai_ns() by commit
+ * 9285ec4c8b61 ("timekeeping: Use proper clock specifier names in functions")
+ *
+ * ktime_get_tai_ns() was added by commit fe5fba05b46c ("time: Add
+ * ktime_get_tai_ns()")
+ *
+ * ktime_get_clocktai() has been around since at least v3.11, as part of
+ * commit 90adda98b89a ("hrtimer: Add hrtimer support for CLOCK_TAI").
+ *
+ * Just implement the simple inline wrapper directly.
+ */
+#ifdef NEED_KTIME_GET_CLOCKTAI_NS
+static inline u64 ktime_get_clocktai_ns(void)
+{
+	return ktime_to_ns(ktime_get_clocktai());
+}
+#endif /* NEED_KTIME_GET_CLOCKTAI_NS */
 
 /* NEED_KTIME_GET_SNAPSHOT_ID
  *

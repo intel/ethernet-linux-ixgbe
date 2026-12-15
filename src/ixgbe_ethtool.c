@@ -3404,6 +3404,14 @@ static int ixgbe_set_wol(struct net_device *netdev, struct ethtool_wolinfo *wol)
 	if (ixgbe_wol_exclusion(adapter, wol))
 		return wol->wolopts ? -EOPNOTSUPP : 0;
 
+	/* Firmware re-enables WoL at S5 when the RDE WoL Override PF Driver
+	 * flag is set, so a disable request here cannot be guaranteed.
+	 */
+	if (!wol->wolopts && ixgbe_is_mac_E6xx(hw->mac.type) &&
+	    ixgbe_is_wol_enabled(hw) > 0 && ixgbe_is_rde_wol_override_set(hw))
+		netdev_warn(netdev,
+			    "Warning: OS Driver WOL setting may be overridden per Admin Policy\n");
+
 	adapter->wol = 0;
 
 	if (wol->wolopts & WAKE_UCAST)
@@ -3441,17 +3449,9 @@ static int ixgbe_set_wol_acpi(struct net_device *netdev,
 	struct ixgbe_adapter *adapter =
 			netdev_priv(netdev);
 	struct ixgbe_hw *hw = &adapter->hw;
-	u32 grc;
 
 	if (ixgbe_wol_exclusion(adapter, wol))
 		return wol->wolopts ? -EOPNOTSUPP : 0;
-
-	/* disable APM wakeup */
-	grc = IXGBE_READ_REG(hw, IXGBE_GRC_X550EM_a);
-	grc &= ~IXGBE_GRC_APME;
-	IXGBE_WRITE_REG(hw, IXGBE_GRC_X550EM_a, grc);
-
-	IXGBE_WRITE_REG(hw, IXGBE_WUFC, 0);
 
 	adapter->wol = 0;
 	if (wol->wolopts & WAKE_UCAST)
@@ -3461,8 +3461,7 @@ static int ixgbe_set_wol_acpi(struct net_device *netdev,
 	if (wol->wolopts & WAKE_BCAST)
 		adapter->wol |= IXGBE_WUFC_BC;
 
-	IXGBE_WRITE_REG(hw, IXGBE_WUC, IXGBE_WUC_PME_EN);
-	IXGBE_WRITE_REG(hw, IXGBE_WUFC, adapter->wol);
+	ixgbe_wol_hw_apply(hw, IXGBE_WUC_PME_EN, adapter->wol);
 
 	hw->wol_enabled = !!(adapter->wol);
 
@@ -5458,6 +5457,10 @@ static struct ethtool_ops ixgbe_ethtool_ops = {
 #endif /* HAVE_ETHTOOL_GET_RX_RING_COUNT */
 	.get_rxfh		= ixgbe_get_rxfh,
 	.set_rxfh		= ixgbe_set_rxfh,
+#ifdef HAVE_ETHTOOL_RXFH_FIELDS
+	.get_rxfh_fields	= ixgbe_get_rxfh_fields,
+	.set_rxfh_fields	= ixgbe_set_rxfh_fields,
+#endif /* HAVE_ETHTOOL_RXFH_FIELDS */
 #endif /* ETHTOOL_GRSSH && ETHTOOL_SRSSH */
 #endif /* HAVE_RHEL6_ETHTOOL_OPS_EXT_STRUCT */
 };
@@ -5567,6 +5570,10 @@ static struct ethtool_ops ixgbe_ethtool_ops_E610 = {
 #endif /* HAVE_ETHTOOL_GET_RX_RING_COUNT */
 	.get_rxfh		= ixgbe_get_rxfh,
 	.set_rxfh		= ixgbe_set_rxfh,
+#ifdef HAVE_ETHTOOL_RXFH_FIELDS
+	.get_rxfh_fields	= ixgbe_get_rxfh_fields,
+	.set_rxfh_fields	= ixgbe_set_rxfh_fields,
+#endif /* HAVE_ETHTOOL_RXFH_FIELDS */
 #endif /* ETHTOOL_GRSSH && ETHTOOL_SRSSH */
 #endif /* HAVE_RHEL6_ETHTOOL_OPS_EXT_STRUCT */
 };

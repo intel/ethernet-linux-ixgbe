@@ -232,11 +232,14 @@ int ixgbe_disable_sriov(struct ixgbe_adapter *adapter)
 {
 	unsigned int num_vfs = adapter->num_vfs, vf;
 	struct ixgbe_hw *hw = &adapter->hw;
+	unsigned long flags;
 	u32 gpie;
 	u32 vmdctl;
 
 	/* set num VFs to 0 to prevent access to vfinfo */
+	spin_lock_irqsave(&adapter->vfs_lock, flags);
 	adapter->num_vfs = 0;
+	spin_unlock_irqrestore(&adapter->vfs_lock, flags);
 
 	/* put the reference to all of the vf devices */
 	for (vf = 0; vf < num_vfs; ++vf) {
@@ -1538,7 +1541,6 @@ int ixgbe_check_mdd_event(struct ixgbe_adapter *adapter)
 	/* Did we have a malicious event */
 	hw->mac.ops.mdd_event(hw, vf_bitmap);
 
-	/* Log any blocked queues and release lock */
 	for (i = 0; i < Q_BITMAP_DEPTH; i++) {
 		for (j = 0; j < 32 && vf_bitmap[i]; j++) {
 			u32 vf;
@@ -1575,10 +1577,15 @@ int ixgbe_check_mdd_event(struct ixgbe_adapter *adapter)
 void ixgbe_msg_task(struct ixgbe_adapter *adapter)
 {
 	struct ixgbe_hw *hw = &adapter->hw;
+	unsigned long flags;
 	u32 vf;
 
-	if (!adapter->vfinfo)
+	spin_lock_irqsave(&adapter->vfs_lock, flags);
+
+	if (!adapter->vfinfo) {
+		spin_unlock_irqrestore(&adapter->vfs_lock, flags);
 		return;
+	}
 
 	if (adapter->flags & IXGBE_FLAG_MDD_ENABLED)
 		ixgbe_check_mdd_event(adapter);
@@ -1596,6 +1603,8 @@ void ixgbe_msg_task(struct ixgbe_adapter *adapter)
 		if (!ixgbe_check_for_ack(hw, vf))
 			ixgbe_rcv_ack_from_vf(adapter, vf);
 	}
+
+	spin_unlock_irqrestore(&adapter->vfs_lock, flags);
 }
 
 #if defined(HAVE_NDO_SET_VF_TRUST) || defined(HAVE_NDO_SET_VF_LINK_STATE)

@@ -75,7 +75,7 @@
 
 #define BYPASS_TAG
 
-#define DRV_VERSION	"6.5.9" \
+#define DRV_VERSION	"6.5.13" \
 			DRIVERIOV DRV_HW_PERF \
 			BYPASS_TAG
 #define DRV_SUMMARY	"Intel(R) 10GbE PCI Express Linux Network Driver"
@@ -699,6 +699,9 @@ static s32 ixgbe_get_vf_idx(struct ixgbe_adapter *adapter, u16 queue, u16 *vf)
 	}
 
 	*vf = queue / queue_count;
+
+	if (*vf >= adapter->num_vfs)
+		return IXGBE_ERR_PARAM;
 
 	return IXGBE_SUCCESS;
 }
@@ -8009,8 +8012,9 @@ void ixgbe_fwlog_realloc_rings(struct ixgbe_hw *hw, int ring_size)
 	 * old rings and buffers. that way if we don't have enough
 	 * memory then we at least have what we had before
 	 */
-	ring.rings = kcalloc(IXGBE_FWLOG_RING_SIZE_DFLT,
-			     sizeof(*ring.rings), GFP_KERNEL);
+	ring.rings = kcalloc(ring_size,
+							  sizeof(*ring.rings),
+							  GFP_KERNEL);
 	if (!ring.rings) {
 		dev_warn(dev, "Unable to allocate memory for FW log ring\n");
 		return;
@@ -8623,6 +8627,8 @@ static int ixgbe_sw_init(struct ixgbe_adapter *adapter)
 	unsigned int fdir;
 	u32 fwsm;
 	int err;
+
+	spin_lock_init(&adapter->vfs_lock);
 
 	/* PCI config space info */
 
@@ -9548,6 +9554,40 @@ static int ixgbe_thaw(struct device *dev)
 #endif /* USE_LEGACY_PM_SUPPORT */
 #endif /* CONFIG_PM */
 
+/**
+ * ixgbe_is_wol_blocked_by_nvm - check if NVM forbids WoL on this port
+ * @hw: pointer to the HW structure
+ *
+ * The management interface can change the WoL Feature Config at any time, so
+ * this must be re-read whenever the WoL state is applied rather than relying
+ * on probe-time state.
+ *
+ * Return: true if WoL must be forced off for this port.
+ */
+static bool ixgbe_is_wol_blocked_by_nvm(struct ixgbe_hw *hw)
+{
+	return ixgbe_is_mac_E6xx(hw->mac.type) && ixgbe_is_wol_enabled(hw) <= 0;
+}
+
+/**
+ * ixgbe_wol_hw_apply - program the WoL wake registers in hardware
+ * @hw: pointer to the HW structure
+ * @wuc: value to write to WUC
+ * @wufc: value to write to WUFC
+ *
+ * Always clears GRC_APME. Callers pass wuc = 0, wufc = 0 to fully disable
+ * WoL, or WUC_PME_EN with the desired wake filters to arm it.
+ */
+void ixgbe_wol_hw_apply(struct ixgbe_hw *hw, u32 wuc, u32 wufc)
+{
+	u32 grc;
+
+	grc = IXGBE_READ_REG(hw, IXGBE_GRC_X550EM_a);
+	IXGBE_WRITE_REG(hw, IXGBE_GRC_X550EM_a, grc & ~IXGBE_GRC_APME);
+	IXGBE_WRITE_REG(hw, IXGBE_WUC, wuc);
+	IXGBE_WRITE_REG(hw, IXGBE_WUFC, wufc);
+}
+
 /*
  * __ixgbe_shutdown is not used when power management
  * is disabled on older kernels (<2.6.12). causes a compile
@@ -9564,6 +9604,9 @@ static int __ixgbe_shutdown(struct pci_dev *pdev, bool *enable_wake)
 #ifdef CONFIG_PM
 	int retval = 0;
 #endif
+
+	if (wufc && ixgbe_is_wol_blocked_by_nvm(hw))
+		wufc = 0;
 
 	rtnl_lock();
 	netif_device_detach(netdev);
@@ -15452,6 +15495,13 @@ static void ixgbe_remove(struct pci_dev *pdev)
 	ixgbe_fcoe_ddp_disable(adapter);
 #endif
 #endif /* CONFIG_FCOE */
+	/* WoL stays armed after unload, so a runtime NVM policy change has to
+	 * be honored here as well. Magic packet wake is driven by APM rather
+	 * than the wake filters, so both have to be torn down.
+	 */
+	if (adapter->wol && ixgbe_is_wol_blocked_by_nvm(&adapter->hw))
+		ixgbe_wol_hw_apply(&adapter->hw, 0, 0);
+
 	ixgbe_clear_interrupt_scheme(adapter);
 	ixgbe_release_hw_control(adapter);
 
